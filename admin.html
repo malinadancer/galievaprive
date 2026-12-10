@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GALIEVA PRIVÉ — Admin</title>
+<link rel="preload" href="fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-garamond-cyrillic-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=4">
+<link rel="stylesheet" href="css/admin.css?v=4">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<!-- LOGIN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="eyebrow">GALIEVA PRIVÉ</div>
+    <h1>Вход в админку</h1>
+    <label for="loginInput">Логин</label>
+    <input type="text" id="loginInput" autocomplete="username" placeholder="Логин">
+    <label for="passwordInput">Пароль</label>
+    <input type="password" id="passwordInput" autocomplete="current-password" placeholder="Пароль">
+    <button id="loginBtn" onclick="doLogin()">Войти</button>
+    <div class="login-error" id="loginError" hidden></div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div class="admin" id="adminPanel">
+  <header class="admin-header">
+    <div class="brand">
+      <img src="media/logo.png" alt="">
+      <span>GALIEVA PRIVÉ<small>Admin</small></span>
+    </div>
+    <button class="logout-btn" onclick="doLogout()">Выйти</button>
+  </header>
+
+  <nav class="admin-nav">
+    <button class="active" data-tab="paintings" onclick="switchTab('paintings')">Картины</button>
+    <button data-tab="matrix" onclick="switchTab('matrix')">Матрица подбора</button>
+    <button data-tab="quiz" onclick="switchTab('quiz')">Квиз</button>
+  </nav>
+
+  <div class="admin-body">
+
+    <!-- PAINTINGS -->
+    <div class="tab-panel active" id="tab-paintings">
+      <div class="tab-head">
+        <div>
+          <h2>Картины</h2>
+          <p>Список всех картин. Можно добавить новую, отредактировать, скрыть или удалить.</p>
+        </div>
+        <button class="add-btn" onclick="openNewPaintingModal()">+ Добавить картину</button>
+      </div>
+      <div class="paintings-list" id="paintingsList">
+        <div class="admin-loading">Загружаю картины</div>
+      </div>
+    </div>
+
+    <!-- MATRIX -->
+    <div class="tab-panel" id="tab-matrix">
+      <div class="tab-head">
+        <div>
+          <h2>Матрица подбора</h2>
+          <p>Какая картина главная для каждой комбинации выбора и пространства, и какие две рядом.</p>
+        </div>
+      </div>
+      <div id="matrixContainer">
+        <div class="admin-loading">Загружаю</div>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="tab-panel" id="tab-quiz">
+      <div class="tab-head">
+        <div>
+          <h2>Квиз</h2>
+          <p>Какие две картины показывать в первом вопросе и в каком порядке показывать работы, если квиз пропущен.</p>
+        </div>
+      </div>
+      <div id="quizContainer">
+        <div class="admin-loading">Загружаю</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalIfOutside(event)">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+<script src="js/config.js?v=4"></script>
+<script src="js/admin.js?v=4"></script>
+</body>
+</html>

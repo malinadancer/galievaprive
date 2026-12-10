@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GALIEVA PRIVÉ — частный подбор живописи</title>
+<meta name="description" content="Частный подбор живописи XX–XXI веков. Ирина Галиева помогает найти картину под Ваше пространство и настроение, а ещё можно примерить работу на фото своего интерьера.">
+<link rel="canonical" href="https://galievaprive.art/">
+<meta name="theme-color" content="#060509">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GALIEVA PRIVÉ">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="GALIEVA PRIVÉ — частный подбор живописи">
+<meta property="og:description" content="Ирина Галиева помогает найти картину, которая говорит о Вас: подбор под пространство и фотопримерка в Вашем интерьере.">
+<meta property="og:url" content="https://galievaprive.art/">
+<meta property="og:image" content="https://galievaprive.art/media/hero-irina.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-garamond-cyrillic-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+<div class="boot-loader" id="bootLoader">
+  <span class="boot-title" id="bootTitle"></span>
+</div>
+
+<div class="top-progress"><i id="topProgressFill"></i></div>
+<div class="site-mark" id="siteMark" role="button" tabindex="0" aria-label="Вернуться наверх"><img src="media/logo.png" alt="Арт без границ"><span class="word">GALIEVA&nbsp;PRIVÉ</span></div>
+
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <h1 id="heroH1">Я Ирина<br>Галиева</h1>
+    <p id="heroP">Вы хотите картину — я помогу выбрать ту, что отзовётся именно Вам.</p>
+    <div class="hero-cta">
+      <button class="btn btn-cta-main" id="quizBtn" disabled>Выбрать картину</button>
+      <button class="btn btn-ghost btn-cta-ghost" id="skipBtn" disabled>Собрание картин</button>
+    </div>
+  </div>
+  <div class="scroll-badge">
+    <svg viewBox="0 0 100 100">
+      <defs><path id="circlePath" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"/></defs>
+      <text><textPath href="#circlePath" startOffset="0%">ЧАСТНЫЙ ПОКАЗ · ЧАСТНЫЙ ПОКАЗ · </textPath></text>
+    </svg>
+    <span class="dot"></span>
+  </div>
+</section>
+
+<section class="quiz" id="quizSection" hidden>
+  <div class="quiz-inner">
+    <button class="quiz-alt" id="quizToCatalog" type="button"></button>
+    <div class="quiz-step" id="quizStep"></div>
+    <button class="quiz-back" id="quizBack" hidden>← Назад</button>
+  </div>
+</section>
+
+
+<section class="loading-screen" id="loadingScreen" hidden>
+  <div class="loading-ring"></div>
+  <div class="loading-text" id="loadingText">Минуту. Смотрю, что здесь может стать Вашим.</div>
+</section>
+
+<section class="welcome-screen" id="welcomeScreen" hidden>
+  <div class="welcome-eyebrow">Ваш персональный показ</div>
+  <div class="welcome-title" id="welcomeTitle">Готово. Вот что я выбрала для Вас.</div>
+  <div class="welcome-sub" id="welcomeSub">Это работы, которые подходят Вашему настроению и месту. Не спешите — посмотрите каждую.</div>
+</section>
+
+<section class="gallery" id="gallery" hidden>
+  <div class="gallery-head">
+    <div>
+      <div class="eyebrow" style="margin-bottom:12px;">Ваше собрание</div>
+      <h2 id="galleryHeadline">Частный показ.</h2>
+    </div>
+    <div class="gallery-head-actions">
+      <button class="restart-link" id="restartBtn">Пройти заново</button>
+      <div id="showLink"><button class="text-link" id="showLinkBtn" type="button"></button></div>
+    </div>
+  </div>
+  <div class="track-wrap"><div class="track" id="track"></div></div>
+</section>
+
+
+
+
+
+<section class="catalog" id="catalog" hidden>
+  <div class="catalog-head">
+    <div>
+      <div class="eyebrow" id="catEyebrow"></div>
+      <h2 id="catTitle"></h2>
+      <p class="catalog-lead" id="catLead"></p>
+    </div>
+  </div>
+  <div class="catalog-filters" id="catFilters"></div>
+  <div class="catalog-grid" id="catGrid"></div>
+</section>
+<section class="closing" id="closing" hidden>
+  <svg class="hands-motif" viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 150 C70 130 110 90 150 75 C165 70 175 68 185 72" stroke="#c6a577" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M185 72 C190 74 192 80 188 86 C184 92 176 90 174 84" stroke="#c6a577" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M380 150 C330 130 290 90 250 75 C235 70 225 68 215 72" stroke="#c6a577" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M215 72 C210 74 208 80 212 86 C216 92 224 90 226 84" stroke="#c6a577" stroke-width="1.4" stroke-linecap="round"/>
+  </svg>
+  <div class="closing-inner">
+    <div>
+      <div class="eyebrow" style="margin-bottom:20px;">После показа</div>
+      <h2 id="closingTitle">Это только начало — у меня есть ещё работы, которые могут Вам подойти</h2>
+      <p class="lead" id="closingLead">Расскажите, где будет жить картина, — и я подберу для Вас ещё несколько. Без спешки, без лишних глаз. Просто я и Вы.</p>
+      <a href="#" id="closingCTA" target="_blank" rel="noopener" class="btn">Хочу посмотреть ещё</a>
+      <div class="trust-grid">
+        <div class="trust-item"><div class="trust-icon">✓</div><div><h4>Арт-примерка</h4><p>Пришлите фото стены — покажу, как работа будет жить у Вас.</p></div></div>
+        <div class="trust-item"><div class="trust-icon">§</div><div><h4>Провенанс</h4><p>Сертификат и история работы — всё прозрачно.</p></div></div>
+        <div class="trust-item"><div class="trust-icon">◐</div><div><h4>Конфиденциальность</h4><p>Ваш выбор — Ваше дело.</p></div></div>
+        <div class="trust-item"><div class="trust-icon">◇</div><div><h4>Доставка</h4><p>Доставлю к Вашей двери. Плюс — букет цветов лично от меня.</p></div></div>
+      </div>
+    </div>
+    <div class="closing-portrait"><div></div></div>
+  </div>
+</section>
+<section class="try-on" id="tryOn" hidden>
+  <h2 id="tryTitle"></h2>
+  <p class="try-lead" id="tryLead"></p>
+  <p class="try-approx" id="tryApprox"></p>
+  <label class="try-drop" id="tryDrop"><input type="file" id="tryFile" accept="image/*" hidden><span id="tryDropText"></span></label>
+  <p class="try-privacy" id="tryPrivacy"></p>
+  <p class="try-error" id="tryError" role="alert" hidden></p>
+  <div class="try-work" id="tryWork" hidden>
+    <div class="try-stage" id="tryStage"><img id="tryRoom" alt="Ваш интерьер"><img id="tryPaint" alt="" draggable="false" tabindex="0"></div>
+    <p class="try-drag" id="tryDragHint"></p>
+    <div class="try-thumbs" id="tryThumbs"></div>
+    <label class="try-size"><span id="trySizeLabel"></span><input type="range" id="trySize" min="8" max="80" value="30"></label>
+    <div class="try-actions">
+      <button class="btn" id="trySave" type="button"></button>
+      <a class="btn btn-ghost" id="tryCta" target="_blank" rel="noopener"></a>
+      <button class="btn btn-ghost" id="tryChange" type="button"></button>
+    </div>
+    <p class="try-hint" id="tryHint"></p>
+  </div>
+</section>
+<section class="about" id="about" hidden>
+  <div class="about-photo"><div></div></div>
+  <div class="about-text">
+    <div class="eyebrow">GALIEVA PRIVÉ</div>
+    <h2 id="aboutTitle">Это не галерея — это частная коллекция</h2>
+    <p id="aboutP1">Я помогаю найти картины художников <span style="white-space:nowrap">XX–XXI</span> веков. Работаю с художниками, чьи имена уже звучат или скоро зазвучат.</p>
+    <p id="aboutP2">Если Вы ищете не просто «картину в интерьер», а работу, которая говорит о Вас,&nbsp;— давайте познакомимся.</p>
+    <a href="#" id="aboutCTA" target="_blank" rel="noopener" class="btn">Написать Ирине</a>
+  </div>
+</section>
+<section class="proof" id="proof" hidden>
+  <div class="eyebrow" style="margin-bottom:16px;">Доверие</div>
+  <h2>Те, кто уже выбрал</h2>
+  <div class="proof-quotes">
+    <blockquote class="quote-card">«Здесь нет случайных работ и случайных людей»</blockquote>
+    <blockquote class="quote-card">«Ирина показывает только то, за что готова отвечать»</blockquote>
+    <blockquote class="quote-card">«Я купил здесь не работу, а уверенность и спокойствие»</blockquote>
+  </div>
+</section>
+<section class="end-cta" id="endCta" hidden>
+  <a class="btn btn-cta-main" id="endCTA" target="_blank" rel="noopener"></a>
+</section>
+
+<section class="quiz-offer" id="quizOffer" hidden>
+  <button class="quiz-plate" id="quizOfferBtn" type="button">
+    <span class="quiz-plate-title" id="quizOfferTitle"></span>
+    <span class="quiz-plate-btn" id="quizOfferLabel"></span>
+  </button>
+</section>
+<footer id="siteFooter" hidden>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img src="media/logo.png" alt="Арт без границ">
+      <div><div class="name">GALIEVA PRIVÉ</div><div class="tagline">Частный подбор искусства.<br>Москва — Лондон — онлайн.</div></div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col"><div class="col-title">Галерея</div><a href="#about">О галерее</a><a href="#gallery">Собрание</a></div>
+      <div class="footer-col"><div class="col-title">Связь</div><a href="https://wa.me/79128963042" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/ArtGalieva" target="_blank" rel="noopener">Telegram</a><a href="https://vk.ru/i.galieva74" target="_blank" rel="noopener">ВКонтакте</a><a href="mailto:iri-galieva@inbox.ru">iri-galieva@inbox.ru</a><a href="tel:+79128963042">+7 912 896 30 42</a></div>
+      <div class="footer-col" id="footerRequisites"><div class="col-title">Реквизиты</div><span>ИП Галиева Ирина Сергеевна</span><span>ИНН 744908027256</span><span>ОГРНИП 326745600223900</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© GALIEVA PRIVÉ, 2026</span><span>Ирина Галиева · Частный арт-дилер</span><span class="footer-docs"><a href="#" id="openPolicy" class="policy-link" data-doc="policy">Политика конфиденциальности</a><a href="#" class="policy-link" data-doc="consent">Согласие на обработку данных</a><a href="#" class="policy-link" data-cookie-settings>Настройки cookie</a></span></div>
+</footer>
+
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Использование cookie" hidden>
+  <p>Мы хотим понимать, что интересно посетителям сайта, и для этого используем cookie и аналитику (Яндекс.Метрика, статистика действий). Без Вашего согласия она не включается. Подробнее — в <a href="#" id="cookiePolicyLink" data-doc="policy">Политике конфиденциальности</a>.</p>
+  <div class="cookie-actions">
+    <button class="btn cookie-accept" id="cookieAccept" type="button">Принять</button>
+    <button class="btn btn-ghost cookie-decline" id="cookieDecline" type="button">Отклонить</button>
+  </div>
+</div>
+
+<div class="policy-overlay" id="policyOverlay" hidden>
+  <div class="policy-modal" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
+    <button class="close-x" aria-label="Закрыть" type="button">✕</button>
+    <h3 id="policyTitle">Политика конфиденциальности</h3>
+    <div class="policy-body">
+      <p class="policy-date">Редакция от 6 декабря 2026 г.</p>
+
+      <h4>1. Кто обрабатывает данные</h4>
+      <p>Оператор — <span data-op="legal">ИП Галиева Ирина Сергеевна (ИНН 744908027256, ОГРНИП 326745600223900)</span>. Сайт: galievaprive.art. Вопросы о данных — на <a href="mailto:iri-galieva@inbox.ru">iri-galieva@inbox.ru</a>. Здесь описано, какие данные собирает сайт Galieva Privé, зачем и как Вы можете этим управлять. Мы действуем в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>
+
+      <h4>2. Какие данные и для чего</h4>
+      <ul>
+        <li><strong>Контакт из формы «Сохранить подборку».</strong> Адрес электронной почты или имя в Telegram, которое Вы указываете сами. Цель — отправить Вам подборку работ и ответить на запрос. Основание — Ваше отдельное <a href="#" data-doc="consent">согласие на обработку персональных данных</a>: Вы даёте его, поставив галочку в форме.</li>
+        <li><strong>Ответы в квизе и действия на сайте.</strong> Выбранное настроение, пространство и «для кого», просмотренные работы, нажатия на кнопки, источник перехода (UTM-метки), адрес страницы, время и случайный номер сеанса. Цель — понимать, какие разделы помогают посетителям, и улучшать сайт. Основание — Ваше согласие в cookie-баннере. Если Вы оставили контакт в форме, эти сведения могут быть связаны с Вашим обращением.</li>
+        <li><strong>Данные Яндекс.Метрики.</strong> Идентификаторы в cookie, IP-адрес, сведения об устройстве и браузере, действия на странице: клики, прокрутка, карта кликов и запись действий на странице («Вебвизор»). Цель — статистика посещаемости. Основание — Ваше согласие в cookie-баннере; до него Метрика не запускается.</li>
+        <li><strong>Фото интерьера в «Фотопримерке».</strong> Фото не отправляется на сервер и нигде не сохраняется: оно обрабатывается только в Вашем браузере и пропадает, когда Вы закрываете страницу или выбираете другое фото. Изображение с примеркой попадёт к нам, только если Вы сами отправите его Ирине в мессенджере.</li>
+        <li><strong>Технические данные запроса.</strong> Как и любой сайт, при открытии страницы хостинг-провайдер получает IP-адрес и служебные данные запроса — без этого сайт не откроется.</li>
+      </ul>
+
+      <h4>3. Cookie и данные в браузере</h4>
+      <p>Необязательные cookie и счётчики включаются только после Вашего согласия. Выбор можно изменить в любой момент по ссылке «Настройки cookie» внизу страницы.</p>
+      <ul>
+        <li><strong>Необходимые — работают без согласия:</strong> запись Вашего выбора в cookie-баннере (cookieConsent, до 12 месяцев) и сохранённая копия содержимого сайта — картины и тексты — для быстрой загрузки (gp_data_v2). Это не персональные данные.</li>
+        <li><strong>Аналитические — только с согласием:</strong> cookie Яндекс.Метрики (_ym…) и случайный номер сеанса с источником перехода (gp_session, gp_utm — до закрытия вкладки).</li>
+      </ul>
+      <p>Если Вы отклоните аналитику, сайт работает так же — мы просто ничего не считаем. Cookie также можно удалить или запретить в настройках браузера.</p>
+
+      <h4>4. Кому передаются данные</h4>
+      <p>Мы не продаём данные и не передаём их для рекламы. Данные получают сервисы, которые обеспечивают работу сайта:</p>
+      <ul>
+        <li><strong>Яндекс (Яндекс.Метрика)</strong> — статистика посещений, только после Вашего согласия.</li>
+        <li><strong>Google (Google Таблицы и Google Apps Script)</strong> — по поручению оператора хранят контакты из формы и статистику действий. Серверы Google могут находиться за пределами России.</li>
+        <li><strong>Мессенджеры (WhatsApp, Telegram)</strong> — только если Вы сами нажмёте кнопку и напишете Ирине; дальше действуют правила мессенджера.</li>
+      </ul>
+      <p>Данные могут быть переданы по требованию государственных органов в случаях, прямо предусмотренных законом.</p>
+
+      <h4>5. Сколько хранятся</h4>
+      <p>Контакт из формы — не дольше 12 месяцев с момента согласия либо до его отзыва, если раньше. Статистика действий на сайте — не дольше 12 месяцев. Данные Яндекс.Метрики хранятся по правилам сервиса.</p>
+
+      <h4>6. Ваши права</h4>
+      <p>Вы вправе узнать, какие данные о Вас обрабатываются, потребовать их уточнить, заблокировать или удалить, в любое время отозвать согласие, а также обратиться в Роскомнадзор или в суд. Напишите на <a href="mailto:iri-galieva@inbox.ru">iri-galieva@inbox.ru</a> с темой «Персональные данные» и укажите контакт, который Вы оставляли в форме. Ответим в сроки, установленные законом.</p>
+
+      <h4>7. Защита и изменения</h4>
+      <p>Мы принимаем организационные и технические меры, чтобы защитить данные от потери и несанкционированного доступа. Если политика изменится, новая редакция появится на этой странице, а дату вверху мы обновим.</p>
+    </div>
+  </div>
+</div>
+
+<div class="policy-overlay" id="consentOverlay" hidden>
+  <div class="policy-modal" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+    <button class="close-x" aria-label="Закрыть" type="button">✕</button>
+    <h3 id="consentTitle">Согласие на обработку персональных данных</h3>
+    <div class="policy-body">
+      <p>Ставя галочку в форме «Сохранить подборку» и нажимая кнопку отправки, я свободно, своей волей и в своём интересе даю <span data-op="legal-email">ИП Галиева Ирина Сергеевна (ИНН 744908027256, ОГРНИП 326745600223900; электронная почта: <a href="mailto:iri-galieva@inbox.ru">iri-galieva@inbox.ru</a>)</span> согласие на обработку моих персональных данных на следующих условиях.</p>
+      <p><strong>Цель:</strong> направить мне подборку работ и связаться со мной по моему запросу.</p>
+      <p><strong>Какие данные:</strong> адрес электронной почты или имя пользователя в Telegram, которые я указал(а) в форме; связанные с обращением сведения — ответы в квизе, просмотренные работы, источник перехода, случайный номер сеанса, дата и время обращения.</p>
+      <p><strong>Что с ними делают:</strong> сбор, запись, систематизация, накопление, хранение, уточнение, использование, передача лицу, осуществляющему обработку по поручению оператора, удаление, уничтожение. Обработка осуществляется с использованием средств автоматизации.</p>
+      <p><strong>Кто обрабатывает по поручению оператора:</strong> Google LLC (1600 Amphitheatre Parkway, Mountain View, CA 94043, США) — хранение данных в сервисах Google Таблицы и Google Apps Script. Серверы могут находиться за пределами Российской Федерации.</p>
+      <p><strong>Срок:</strong> согласие действует до достижения цели, но не дольше 12 месяцев с момента его предоставления, если я не отозвал(а) его раньше.</p>
+      <p><strong>Как отозвать:</strong> письмом на <a href="mailto:iri-galieva@inbox.ru">iri-galieva@inbox.ru</a> с темой «Отзыв согласия» — в любое время. После отзыва обработка прекращается, а данные удаляются в сроки, установленные законом.</p>
+      <p>Согласие относится только к указанной цели и не является согласием на рекламные рассылки. С <a href="#" data-doc="policy">Политикой конфиденциальности</a> я ознакомлен(а).</p>
+    </div>
+  </div>
+</div>
+
+<button class="lightbox-close" id="lightboxClose" aria-label="Закрыть просмотр" hidden>✕</button>
+<div class="lightbox-overlay" id="lightboxOverlay">
+  <img id="lightboxImg" src="" alt="">
+</div>
+<div class="lightbox-hint" id="lightboxHint" hidden>
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="11" cy="16" r="2.4"/>
+    <circle cx="21" cy="16" r="2.4"/>
+    <path d="M11 13 L7 9"/>
+    <path d="M21 13 L25 9"/>
+    <path d="M11 19 L7 23"/>
+    <path d="M21 19 L25 23"/>
+  </svg>
+  <span>Раздвиньте, чтобы рассмотреть</span>
+</div>
+
+<div class="save-popup" id="savePopup">
+  <button class="close-x" id="popupClose" aria-label="Закрыть">✕</button>
+  <div id="popupForm">
+    <h4 id="popupTitle">Сохранить подборку?</h4>
+    <div class="sub" id="popupSub">Оставьте, куда прислать — и я отправлю Вам её лично. Никакой рассылки, просто эта подборка.</div>
+    <input type="text" id="popupContact" class="ym-disable-keys" autocomplete="off" placeholder="Email или Telegram — куда удобно">
+    <div class="popup-error" id="popupError" hidden>Укажите email или Telegram.</div>
+    <label class="popup-consent"><input type="checkbox" id="popupConsent"><span>Даю <a href="#" data-doc="consent">согласие на обработку персональных данных</a>. С <a href="#" data-doc="policy">Политикой конфиденциальности</a> ознакомлен(а).</span></label>
+    <div class="popup-error" id="popupConsentError" hidden>Поставьте галочку, чтобы мы могли отправить подборку.</div>
+    <button class="btn" id="popupSubmit">Прислать мне</button>
+  </div>
+  <div id="popupSuccess" class="popup-success" hidden>
+    <h4>Спасибо!</h4>
+    <div class="sub">Подборка уже у меня в работе — пришлю её Вам в течение дня.</div>
+  </div>
+</div>
+<div class="paint-overlay" id="paintOverlay" hidden>
+  <div class="paint-modal" role="dialog" aria-modal="true" aria-labelledby="paintTitle">
+    <button class="close-x" id="paintClose" type="button" aria-label="Закрыть">✕</button>
+    <div class="paint-media"><img id="paintImg" alt=""></div>
+    <div class="paint-info">
+      <h3 id="paintTitle"></h3>
+      <div class="paint-meta" id="paintMeta"></div>
+      <div class="paint-price" id="paintPrice"></div>
+      <p class="paint-voice" id="paintVoice"></p>
+      <a class="btn" id="paintCta" target="_blank" rel="noopener"></a>
+      <button class="btn btn-ghost btn-small" id="paintQuiz" type="button" hidden></button>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js?v=4"></script>
+<script src="js/copy.js?v=4"></script>
+<script src="js/fallback.js?v=4"></script>
+<script src="js/consent.js?v=4"></script>
+<script src="js/tracker.js?v=4"></script>
+<script src="js/app.js?v=4"></script>
+</body>
+</html>
